@@ -1,18 +1,19 @@
 //- SEO: per-page title, description, canonical URL and hreflang.
 //- `page` is 'checklist' by default (layout.pug), 'audit' on audit.pug,
-//- 'terms' on terms.pug and 'contact' on contact.pug.
+//- 'terms' on terms.pug, 'contact' on contact.pug and 'privacy' on privacy.pug.
 - var isAuditPage = typeof page !== 'undefined' && page === 'audit'
 - var isTermsPage = typeof page !== 'undefined' && page === 'terms'
 - var isContactPage = typeof page !== 'undefined' && page === 'contact'
+- var isPrivacyPage = typeof page !== 'undefined' && page === 'privacy'
 //- Home path is '/' in English but '/fr' in French: vercel.json sets
 //- trailingSlash: false, so /fr/ redirects to /fr and must never be a
 //- canonical / hreflang target. Sub-page paths are slash-free in both languages.
-- var pageSlug = isAuditPage ? 'audit' : isTermsPage ? 'terms' : isContactPage ? 'contact' : ''
+- var pageSlug = isAuditPage ? 'audit' : isTermsPage ? 'terms' : isContactPage ? 'contact' : isPrivacyPage ? 'privacy' : ''
 - var enPath = pageSlug ? '/' + pageSlug : '/'
 - var frPath = pageSlug ? '/fr/' + pageSlug : '/fr'
 - var canonicalUrl = translation.URL_WEBSITE + (translation.SITE_LANGUAGE === 'en' ? enPath : frPath)
-- var pageTitle = isAuditPage ? translation.AUDIT_SEO_TITLE : isTermsPage ? translation.terms.SEO_TITLE : isContactPage ? translation.contact.SEO_TITLE : translation.SEO_TITLE
-- var pageDescription = isAuditPage ? translation.AUDIT_SEO_DESCRIPTION : isTermsPage ? translation.terms.SEO_DESCRIPTION : isContactPage ? translation.contact.SEO_DESCRIPTION : translation.SEO_DESCRIPTION
+- var pageTitle = isAuditPage ? translation.AUDIT_SEO_TITLE : isTermsPage ? translation.terms.SEO_TITLE : isContactPage ? translation.contact.SEO_TITLE : isPrivacyPage ? translation.privacy.SEO_TITLE : translation.SEO_TITLE
+- var pageDescription = isAuditPage ? translation.AUDIT_SEO_DESCRIPTION : isTermsPage ? translation.terms.SEO_DESCRIPTION : isContactPage ? translation.contact.SEO_DESCRIPTION : isPrivacyPage ? translation.privacy.SEO_DESCRIPTION : translation.SEO_DESCRIPTION
 
 <!-- Analytics disabled: no-op so existing gtag() event calls don't throw. Replace with your own GA4 snippet if wanted. -->
 script.

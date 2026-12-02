@@ -172,6 +172,7 @@
   },
   "SKIP_LINK": "Skip to main content",
   "FOOTER_TERMS": "Terms",
+  "FOOTER_PRIVACY": "Privacy",
   "FOOTER_CONTACT": "Contact",
   "terms": {
     "SEO_TITLE": "Terms of Use — Front-End Checklist",
@@ -195,6 +196,18 @@
     "X_TEXT": "Message @jamesiukalu on X.",
     "GITHUB_TEXT": "Report a bug or suggest a check in the GitHub repository.",
     "SITE_TEXT": "Shinning Tech Services — web and mobile app development, product design, and product management."
+  },
+  "privacy": {
+    "SEO_TITLE": "Privacy — Front-End Checklist",
+    "SEO_DESCRIPTION": "How the Front-End Checklist handles your data: what audit runs log, and what stays in your browser.",
+    "TITLE": "Privacy",
+    "INTRO": "The Front-End Checklist is a free, open-source tool (MIT licence) for auditing web pages against 400 front-end checks. This page says plainly what we collect and what we don't.",
+    "COLLECT_TITLE": "What we collect",
+    "COLLECT_TEXT": "When you run an audit, we log the audited URL, the score, the time, the source (web, API, or MCP), and the country, plus a salted hash of your IP address — never the address itself.",
+    "BROWSER_TITLE": "What stays in your browser",
+    "BROWSER_TEXT": "Your checklist progress is stored in your browser and is never sent to us.",
+    "CONTACT_TITLE": "Questions",
+    "CONTACT_TEXT": "See the contact page for how to reach us."
   },
   "LOADING_SECTION": "Loading section…",
   "SECTION_LOAD_FAILED": "Couldn’t load this section. Try again.",
