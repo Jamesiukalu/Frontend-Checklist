@@ -214,6 +214,21 @@ export function compileAllTermsPug() {
   );
 }
 
+export function compilePrivacyPug() {
+  return gulp
+    .src(`${dirs.src}/views/privacy.pug`)
+    .pipe(plumber(plumberOptions))
+    .pipe(data(() => loadProjectData(lang)))
+    .pipe(pug({locals: {}, pretty: true}))
+    .pipe(rename({basename: 'index'}))
+    .pipe(
+      gulp.dest(
+        lang === 'en' ? `${dirs.dest}/privacy` : `${dirs.dest}/${lang}/privacy`,
+      ),
+    )
+    .pipe(browserSync.stream());
+}
+
 export function compileAllContactPug() {
   return allStreams(
     langs.map(l =>
@@ -225,6 +240,23 @@ export function compileAllContactPug() {
         .pipe(
           gulp.dest(
             l === 'en' ? `${dirs.dest}/contact` : `${dirs.dest}/${l}/contact`,
+          ),
+        ),
+    ),
+  );
+}
+
+export function compileAllPrivacyPug() {
+  return allStreams(
+    langs.map(l =>
+      gulp
+        .src(`${dirs.src}/views/privacy.pug`)
+        .pipe(data(() => loadProjectData(l)))
+        .pipe(pug({locals: {}, pretty: true}))
+        .pipe(rename({basename: 'index'}))
+        .pipe(
+          gulp.dest(
+            l === 'en' ? `${dirs.dest}/privacy` : `${dirs.dest}/${l}/privacy`,
           ),
         ),
     ),
@@ -349,11 +381,11 @@ export function criticalCss() {
         .pipe(rename({basename: 'index'}))
         .pipe(gulp.dest(l === 'en' ? dirs.dest : `${dirs.dest}/${l}`)),
     ),
-    // Terms and Contact pages get the same post-processing as the home
+    // Terms, Contact and Privacy pages get the same post-processing as the home
     // and audit pages — they were compiled but never passed through
     // criticalCss(), so they shipped without inlined critical CSS and
     // without HTML minification.
-    ...['terms', 'contact'].flatMap(page =>
+    ...['terms', 'contact', 'privacy'].flatMap(page =>
       langs.map(l =>
         processHtml(
           `${dirs.dest}/${l === 'en' ? '' : `${l}/`}${page}/index.html`,
@@ -410,6 +442,28 @@ export function compressWebp() {
     .src(`${dirs.src}/img/**/*.webp`, {encoding: false})
     .pipe(mapContents(smallest(optimizeImage)))
     .pipe(gulp.dest(`${dirs.dest}/img/`));
+}
+
+// 1x/2x WebP + JPEG variants of the brand logo, derived at build time from
+// the 500px source so no extra binaries are committed. The audit page
+// references them in <picture> (WebP first, JPEG fallback) with srcset, so
+// the logo ships modern formats, responsive sizes and a 2x retina source.
+export async function brandLogo() {
+  const src = await fs.promises.readFile(
+    `${dirs.src}/img/brand/shinning-tech.jpg`,
+  );
+  await fs.promises.mkdir(`${dirs.dest}/img/brand`, {recursive: true});
+  for (const px of [44, 88]) {
+    const resized = sharp(src).resize(px, px);
+    await resized
+      .clone()
+      .webp({quality: 80})
+      .toFile(`${dirs.dest}/img/brand/shinning-tech-${px}.webp`);
+    await resized
+      .clone()
+      .jpeg({quality: 82, mozjpeg: true})
+      .toFile(`${dirs.dest}/img/brand/shinning-tech-${px}.jpg`);
+  }
 }
 
 export const compressImages = gulp.series(compressWebp, function images() {
@@ -601,6 +655,7 @@ export function watch() {
       compileAuditPug,
       compileTermsPug,
       compileContactPug,
+      compilePrivacyPug,
       compileSectionFragments,
     ),
   );
@@ -613,10 +668,11 @@ export function watch() {
         compileAuditPug,
         compileTermsPug,
         compileContactPug,
+        compilePrivacyPug,
       ),
     ),
   );
-  gulp.watch(`${dirs.src}/img/**/*`, compressImages);
+  gulp.watch(`${dirs.src}/img/**/*`, gulp.parallel(compressImages, brandLogo));
   gulp.watch(`${dirs.src}/scripts/**/*.js`, webpackScripts);
 }
 
@@ -628,9 +684,11 @@ export const dev = gulp.series(
     compileAuditPug,
     compileTermsPug,
     compileContactPug,
+    compilePrivacyPug,
     compileSectionFragments,
     compileStyles,
     compressImages,
+    brandLogo,
     webpackScripts,
   ),
   serve,
@@ -644,9 +702,10 @@ export const build = gulp.series(
     compileAllAuditPug,
     compileAllTermsPug,
     compileAllContactPug,
+    compileAllPrivacyPug,
     compileSectionFragments,
   ),
-  gulp.parallel(compileStyles, compressImages, webpackScripts),
+  gulp.parallel(compileStyles, compressImages, brandLogo, webpackScripts),
   cdn,
   gulp.parallel(criticalCss, copy, apiBuild),
 );

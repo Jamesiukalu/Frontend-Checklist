@@ -2,7 +2,7 @@
 - var current = page
 //- Language switch targets the same page in the other language, for every
 //- page type (head.pug computes the same enPath/frPath for canonicals).
-- var pagePath = current === 'audit' ? '/audit' : current === 'terms' ? '/terms' : current === 'contact' ? '/contact' : '/'
+- var pagePath = current === 'audit' ? '/audit' : current === 'terms' ? '/terms' : current === 'contact' ? '/contact' : current === 'privacy' ? '/privacy' : '/'
 //- Home link is '/' in English but '/fr' in French: vercel.json sets
 //- trailingSlash: false, so '/fr/' 308-redirects to '/fr' (same reason
 //- head.pug never uses it as a canonical). Link to the final URL directly.

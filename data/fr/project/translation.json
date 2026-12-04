@@ -205,6 +205,7 @@
   },
   "SKIP_LINK": "Aller au contenu principal",
   "FOOTER_TERMS": "Conditions",
+  "FOOTER_PRIVACY": "Confidentialité",
   "FOOTER_CONTACT": "Contact",
   "terms": {
     "SEO_TITLE": "Conditions d'utilisation — Front-End Checklist",
@@ -228,6 +229,18 @@
     "X_TEXT": "Envoyez un message à @jamesiukalu sur X.",
     "GITHUB_TEXT": "Signalez un bug ou proposez une vérification dans le dépôt GitHub.",
     "SITE_TEXT": "Shinning Tech Services — développement web et mobile, design produit et gestion de produit."
+  },
+  "privacy": {
+    "SEO_TITLE": "Confidentialité — Front-End Checklist",
+    "SEO_DESCRIPTION": "Comment la Front-End Checklist traite vos données : ce que les audits enregistrent, et ce qui reste dans votre navigateur.",
+    "TITLE": "Confidentialité",
+    "INTRO": "La Front-End Checklist est un outil gratuit et open source (licence MIT) pour auditer les pages web selon 400 vérifications front-end. Cette page dit clairement ce que nous collectons et ce que nous ne collectons pas.",
+    "COLLECT_TITLE": "Ce que nous collectons",
+    "COLLECT_TEXT": "Lorsque vous lancez un audit, nous enregistrons l'URL auditée, le score, l'heure, la source (web, API ou MCP) et le pays, ainsi qu'une empreinte salée de votre adresse IP — jamais l'adresse elle-même.",
+    "BROWSER_TITLE": "Ce qui reste dans votre navigateur",
+    "BROWSER_TEXT": "Votre progression dans la checklist est stockée dans votre navigateur et ne nous est jamais envoyée.",
+    "CONTACT_TITLE": "Questions",
+    "CONTACT_TEXT": "Consultez la page contact pour savoir comment nous joindre."
   },
   "LOADING_SECTION": "Chargement de la section…",
   "SECTION_LOAD_FAILED": "Impossible de charger cette section. Réessayer.",

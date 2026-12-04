@@ -14,7 +14,7 @@ block main
       form.c-audit__form.js-audit-form(novalidate)
         label.c-audit__label(for="audit-url")= translation.audit.LABEL
         .c-audit__row
-          input#audit-url.c-audit__input(type="text" name="url" inputmode="url" autocomplete="url" placeholder="example.com" required)
+          input#audit-url.c-audit__input(type="url" name="url" inputmode="url" autocomplete="url" placeholder="example.com" required)
           button.button.--fill.c-audit__submit.js-audit-submit(type="submit")= translation.audit.BUTTON
 
       p.c-audit__status.js-audit-status(role="status" aria-live="polite")
@@ -22,7 +22,9 @@ block main
     section.c-audit-results.js-audit-results(hidden)
       - var brand = translation.audit
       a.c-brand(href=brand.BRAND_URL target="_blank" rel="noopener")
-        img.c-brand__logo(src="/img/brand/shinning-tech.jpg" alt="" width="44" height="44")
+        picture
+          source(srcset="/img/brand/shinning-tech-44.webp 44w, /img/brand/shinning-tech-88.webp 88w" sizes="44px" type="image/webp")
+          img.c-brand__logo(src="/img/brand/shinning-tech-88.jpg" srcset="/img/brand/shinning-tech-44.jpg 44w, /img/brand/shinning-tech-88.jpg 88w" sizes="44px" alt="" width="44" height="44")
         span.c-brand__text
           strong= brand.BRAND_NAME
           span= brand.BRAND_TAGLINE + ' · ' + brand.BRAND_HOST
@@ -33,7 +35,7 @@ block main
 
       .c-audit__actions
         button.button.--fill.js-audit-apply(type="button")= translation.audit.APPLY
-        a.c-audit__link.js-audit-open(href=(translation.SITE_LANGUAGE === 'en' ? '' : '/' + translation.SITE_LANGUAGE) + '/')= translation.audit.VIEW_CHECKLIST
+        a.c-audit__link.js-audit-open(href=(translation.SITE_LANGUAGE === 'en' ? '/' : '/' + translation.SITE_LANGUAGE))= translation.audit.VIEW_CHECKLIST
         button.button.js-audit-export(type="button" data-action="download")= translation.audit.EXPORT_MD
         button.button.js-audit-export(type="button" data-action="copy-md")= translation.audit.COPY_MD
         button.button.js-audit-export(type="button" data-action="copy-link")= translation.audit.COPY_LINK
@@ -58,7 +60,9 @@ block main
         ul.c-audit__list.c-audit__list--plain.js-audit-notchecked
 
       a.c-brand.c-brand--cta(href=brand.BRAND_URL target="_blank" rel="noopener")
-        img.c-brand__logo(src="/img/brand/shinning-tech.jpg" alt="" width="44" height="44")
+        picture
+          source(srcset="/img/brand/shinning-tech-44.webp 44w, /img/brand/shinning-tech-88.webp 88w" sizes="44px" type="image/webp")
+          img.c-brand__logo(src="/img/brand/shinning-tech-88.jpg" srcset="/img/brand/shinning-tech-44.jpg 44w, /img/brand/shinning-tech-88.jpg 88w" sizes="44px" alt="" width="44" height="44")
         span.c-brand__text
           strong= brand.BRAND_CTA
           span= brand.BRAND_HOST
