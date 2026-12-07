@@ -1,5 +1,7 @@
 # Front-End Checklist MCP server
 
+[Installation guide](https://checklist.shinningtechservices.com/mcp) · [frontend-checklist-mcp on npm](https://www.npmjs.com/package/frontend-checklist-mcp)
+
 Lets AI assistants (Copilot, Claude, Cursor) audit a live page and look up checklist items. Free, no API key. It calls https://checklist.shinningtechservices.com (override with `CHECKLIST_BASE_URL`). Requires Node 18+.
 
 Tools: `audit_page`, `get_checklist_item`, `search_checklist`.
@@ -57,4 +59,4 @@ Claude Desktop / Cursor (`mcpServers` in their config):
 
 Then ask: "Audit https://example.com and fix the high priority issues."
 
-The audit is one public page, without JavaScript, and is a starting point rather than a certification. Provided by [Shinning Tech Services](https://www.shinningtechservices.com/).
+The audit is one public page, without JavaScript, and is a starting point rather than a certification. Provided by [Shinning Tech Services](https://shinningtechservices.com/).

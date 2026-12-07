@@ -91,4 +91,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://checklist.shinningtechservices.com/fr/audit"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://checklist.shinningtechservices.com/audit"/>
   </url>
+  <url>
+    <loc>https://checklist.shinningtechservices.com/mcp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checklist.shinningtechservices.com/mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checklist.shinningtechservices.com/fr/mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checklist.shinningtechservices.com/mcp"/>
+  </url>
+  <url>
+    <loc>https://checklist.shinningtechservices.com/fr/mcp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checklist.shinningtechservices.com/mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checklist.shinningtechservices.com/fr/mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checklist.shinningtechservices.com/mcp"/>
+  </url>
 </urlset>

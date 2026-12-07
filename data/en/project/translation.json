@@ -1,4 +1,20 @@
 {
+  "mcp": {
+    "SEO_TITLE": "Front-End Checklist MCP | Install frontend-checklist-mcp",
+    "INTRO": "Install the Front-End Checklist MCP server from Shinning Tech Services to audit public web pages for accessibility, SEO, performance, and more from your AI editor.",
+    "INSTALL": "Install from npm",
+    "REQUIREMENTS": "Requires Node.js 18 or later. No API key is needed.",
+    "SETUP": "Connect your editor",
+    "SETUP_NOTE": "Use this configuration in Cursor or Claude Desktop. In VS Code, put the same server entry under servers in .vscode/mcp.json.",
+    "PROMPT": "Ask your assistant to audit https://example.com and summarize the highest-priority findings.",
+    "TOOLS": "Available tools",
+    "AUDIT": "Run the checklist against a public page.",
+    "LOOKUP": "Read a checklist item and its guidance.",
+    "SEARCH": "Find checklist items by topic.",
+    "LIMITS": "The audit reads one public page without executing JavaScript. It cannot measure Core Web Vitals or replace real-device and screen-reader testing.",
+    "NPM": "View frontend-checklist-mcp on npm",
+    "REPO": "Read the setup guide on GitHub"
+  },
   "SITE_NAME": "The Front-End Checklist",
   "INDEX_TITLE": "Front-End Audit Checklist",
   "URL_WEBSITE": "https://checklist.shinningtechservices.com",
@@ -193,7 +209,7 @@
     "SEO_DESCRIPTION": "How to reach the people behind the Front-End Checklist.",
     "TITLE": "Contact",
     "INTRO": "The Front-End Checklist is a small project by Shinning Tech Services. The fastest way to reach us is on X or GitHub.",
-    "X_TEXT": "Message @jamesiukalu on X.",
+    "X_TEXT": "Message @shinningtech on X.",
     "GITHUB_TEXT": "Report a bug or suggest a check in the GitHub repository.",
     "SITE_TEXT": "Shinning Tech Services — web and mobile app development, product design, and product management."
   },

@@ -1,4 +1,20 @@
 {
+  "mcp": {
+    "SEO_TITLE": "Front-End Checklist MCP | Installer frontend-checklist-mcp",
+    "INTRO": "Installez le serveur Front-End Checklist MCP de Shinning Tech Services pour auditer l’accessibilité, le référencement et les performances de pages publiques depuis votre éditeur.",
+    "INSTALL": "Installer depuis npm",
+    "REQUIREMENTS": "Node.js 18 ou version ultérieure est requis. Aucune clé API n’est nécessaire.",
+    "SETUP": "Connecter votre éditeur",
+    "SETUP_NOTE": "Utilisez cette configuration dans Cursor ou Claude Desktop. Dans VS Code, placez la même entrée sous servers dans .vscode/mcp.json.",
+    "PROMPT": "Demandez à votre assistant d’auditer https://example.com et de résumer les problèmes prioritaires.",
+    "TOOLS": "Outils disponibles",
+    "AUDIT": "Auditer une page publique à partir de la checklist.",
+    "LOOKUP": "Consulter un élément et ses recommandations.",
+    "SEARCH": "Rechercher des éléments par sujet.",
+    "LIMITS": "L’audit lit une seule page publique sans exécuter JavaScript. Il ne mesure pas les Core Web Vitals et ne remplace pas les tests sur appareil ou avec un lecteur d’écran.",
+    "NPM": "Voir frontend-checklist-mcp sur npm",
+    "REPO": "Lire le guide de configuration sur GitHub"
+  },
   "SITE_NAME": "La Checklist Front-End",
   "INDEX_TITLE": "Checklist d'audit front-end",
   "URL_WEBSITE": "https://checklist.shinningtechservices.com",
@@ -226,7 +242,7 @@
     "SEO_DESCRIPTION": "Comment joindre les personnes derrière la Front-End Checklist.",
     "TITLE": "Contact",
     "INTRO": "La Front-End Checklist est un petit projet de Shinning Tech Services. Le moyen le plus rapide de nous joindre est X ou GitHub.",
-    "X_TEXT": "Envoyez un message à @jamesiukalu sur X.",
+    "X_TEXT": "Envoyez un message à @shinningtech sur X.",
     "GITHUB_TEXT": "Signalez un bug ou proposez une vérification dans le dépôt GitHub.",
     "SITE_TEXT": "Shinning Tech Services — développement web et mobile, design produit et gestion de produit."
   },

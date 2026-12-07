@@ -34,4 +34,4 @@ dialog.c-help.js-ai(aria-labelledby="ai-title")
       p.c-help__intro= translation.ai.SKILL
       a.button.--fill(href="https://github.com/Jamesiukalu/Frontend-Checklist/tree/main/skills/frontend-checklist-audit" target="_blank" rel="noopener noreferrer")= translation.ai.SKILL_LINK
       |  
-      a.button(href="https://github.com/Jamesiukalu/Frontend-Checklist/tree/main/mcp#readme" target="_blank" rel="noopener noreferrer")= translation.ai.DOCS
+      a.button(href=(translation.SITE_LANGUAGE === 'en' ? '/mcp' : '/fr/mcp'))= translation.ai.DOCS

@@ -263,6 +263,24 @@ export function compileAllPrivacyPug() {
   );
 }
 
+export function compileMcpPug() {
+  return allStreams(
+    langs.map(language =>
+      gulp
+        .src(`${dirs.src}/views/mcp.pug`)
+        .pipe(plumber(plumberOptions))
+        .pipe(data(() => loadProjectData(language)))
+        .pipe(pug({locals: {}, pretty: true}))
+        .pipe(rename({basename: 'index'}))
+        .pipe(
+          gulp.dest(
+            language === 'en' ? `${dirs.dest}/mcp` : `${dirs.dest}/${language}/mcp`,
+          ),
+        ),
+    ),
+  );
+}
+
 // Sections, in display order — must match src/views/index-en.pug and
 // src/views/index-fr.pug. Each section is also compiled to a standalone
 // HTML fragment (dist/sections/<lang>/<section>.html) so the homepage can
@@ -385,7 +403,7 @@ export function criticalCss() {
     // and audit pages — they were compiled but never passed through
     // criticalCss(), so they shipped without inlined critical CSS and
     // without HTML minification.
-    ...['terms', 'contact', 'privacy'].flatMap(page =>
+    ...['terms', 'contact', 'privacy', 'mcp'].flatMap(page =>
       langs.map(l =>
         processHtml(
           `${dirs.dest}/${l === 'en' ? '' : `${l}/`}${page}/index.html`,
@@ -656,6 +674,7 @@ export function watch() {
       compileTermsPug,
       compileContactPug,
       compilePrivacyPug,
+      compileMcpPug,
       compileSectionFragments,
     ),
   );
@@ -669,6 +688,7 @@ export function watch() {
         compileTermsPug,
         compileContactPug,
         compilePrivacyPug,
+        compileMcpPug,
       ),
     ),
   );
@@ -685,6 +705,7 @@ export const dev = gulp.series(
     compileTermsPug,
     compileContactPug,
     compilePrivacyPug,
+    compileMcpPug,
     compileSectionFragments,
     compileStyles,
     compressImages,
@@ -703,6 +724,7 @@ export const build = gulp.series(
     compileAllTermsPug,
     compileAllContactPug,
     compileAllPrivacyPug,
+    compileMcpPug,
     compileSectionFragments,
   ),
   gulp.parallel(compileStyles, compressImages, brandLogo, webpackScripts),

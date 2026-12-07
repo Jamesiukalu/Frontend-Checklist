@@ -1,7 +1,7 @@
 {
   "name": "frontend-checklist-mcp",
-  "version": "1.0.0",
-  "description": "MCP server that audits a live web page against the Front-End Checklist and looks up checklist items. No API key needed.",
+  "version": "1.0.1",
+  "description": "Front-End Checklist MCP server by Shinning Tech Services. Audit public web pages for accessibility, SEO, and performance from your AI editor.",
   "type": "module",
   "bin": {
     "frontend-checklist-mcp": "server.mjs"
@@ -23,11 +23,15 @@
     "audit",
     "web-quality",
     "seo",
-    "accessibility"
+    "accessibility",
+    "frontend-checklist",
+    "frontend-checklist-mcp",
+    "website-audit",
+    "web-performance"
   ],
-  "author": "James Kalu (Shinning Tech Services) <info@shinningtechservices.com>",
+  "author": "Shinning Tech Services <info@shinningtechservices.com>",
   "license": "MIT",
-  "homepage": "https://checklist.shinningtechservices.com",
+  "homepage": "https://checklist.shinningtechservices.com/mcp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jamesiukalu/Frontend-Checklist.git",

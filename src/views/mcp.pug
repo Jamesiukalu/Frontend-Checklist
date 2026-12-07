@@ -1,0 +1,43 @@
+extends base/layout
+
+block vars
+  - listSections = []
+  - var page = 'mcp'
+
+block main
+  - var config = {mcpServers: {'frontend-checklist': {command: 'npx', args: ['-y', 'frontend-checklist-mcp']}}}
+  .s-audit
+    header.s-audit__hero
+      h1.s-audit__title Front-End Checklist MCP
+      p.s-audit__lead= translation.mcp.INTRO
+
+    section.c-audit
+      h2= translation.mcp.INSTALL
+      p= translation.mcp.REQUIREMENTS
+      .c-code
+        pre.c-code__pre
+          code npm i -g frontend-checklist-mcp
+      p
+        a(href="https://www.npmjs.com/package/frontend-checklist-mcp")= translation.mcp.NPM
+
+      h2= translation.mcp.SETUP
+      p= translation.mcp.SETUP_NOTE
+      .c-code
+        pre.c-code__pre
+          code= JSON.stringify(config, null, 2)
+      p= translation.mcp.PROMPT
+      p
+        a(href="https://github.com/Jamesiukalu/Frontend-Checklist/tree/main/mcp#readme")= translation.mcp.REPO
+
+      h2= translation.mcp.TOOLS
+      ul.c-audit__list.c-audit__list--plain
+        li
+          code audit_page
+          |  · #{translation.mcp.AUDIT}
+        li
+          code get_checklist_item
+          |  · #{translation.mcp.LOOKUP}
+        li
+          code search_checklist
+          |  · #{translation.mcp.SEARCH}
+      p= translation.mcp.LIMITS
