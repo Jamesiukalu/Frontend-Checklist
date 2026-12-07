@@ -5,7 +5,7 @@ block vars
   - var page = 'audit'
 
 block main
-  .s-audit
+  .s-audit.s-audit--report
     header.s-audit__hero
       h1.s-audit__title= translation.audit.TITLE
       p.s-audit__lead= translation.audit.LEAD
@@ -28,6 +28,10 @@ block main
         span.c-brand__text
           strong= brand.BRAND_NAME
           span= brand.BRAND_TAGLINE + ' · ' + brand.BRAND_HOST
+
+      header.c-audit__print-heading
+        h1.s-audit__title= brand.REPORT_TITLE
+        p #{brand.REPORT_PAGE} #[span.js-audit-print-url]
 
       .c-audit__summary
         strong.c-audit__score.js-audit-score

@@ -22,6 +22,36 @@
     display: none;
   }
 
+  .s-audit--report {
+    --surface: #ffffff;
+    --border: #d6d3d1;
+    --text: #1c1917;
+    --text-muted: #44403c;
+
+    max-width: none;
+    padding-top: 0;
+
+    > :not(.c-audit-results),
+    .c-brand--cta {
+      display: none;
+    }
+
+    .c-audit-results {
+      margin-top: 0;
+    }
+
+    .c-audit__print-heading {
+      display: block;
+      margin-bottom: 16px;
+      overflow-wrap: anywhere;
+      break-after: avoid;
+    }
+
+    .c-audit__heading {
+      break-after: avoid;
+    }
+  }
+
   .s-layout {
     display: block;
   }

@@ -218,6 +218,7 @@ class Audit {
     this.current = data;
     this.applied.textContent = '';
     this.status.textContent = `${this.labels.DONE} ${data.finalUrl}`;
+    this.results.querySelector('.js-audit-print-url').textContent = data.finalUrl;
 
     this.results.querySelector('.js-audit-score').textContent =
       `${data.score.percent}%`;

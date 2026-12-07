@@ -545,6 +545,10 @@
   overflow-wrap: anywhere;
 }
 
+.c-audit__print-heading {
+  display: none;
+}
+
 .c-audit-results {
   margin-top: 32px;
 }
